@@ -122,23 +122,29 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 .sets .segmented label:first-of-type,.sets .segmented label:first-of-type span{border-radius:12px 0 0 12px}
 .sets .segmented label:last-of-type,.sets .segmented label:last-of-type span{border-radius:0 12px 12px 0}
 
-.coach h3{font:700 1.375rem/1.2 var(--display)}
-.coach .now.said{font-size:clamp(1.5rem,3vw,2rem);line-height:1.2}
+.now.said{font-size:clamp(1.5rem,3vw,2rem);line-height:1.2}
 .lamp{display:flex;align-items:center;gap:10px;font-weight:700}
+.mic-on #bar-stop:not([hidden])~#bar-mic{display:none}
+.mic-on #bar-stop::before,#bar-mic::before{content:"";display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:50%;background:var(--paper);animation:lamp 1.2s ease-in-out infinite alternate}
 .lamp::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--coral);animation:lamp 1.2s ease-in-out infinite alternate}
 @keyframes lamp{to{box-shadow:0 0 0 7px rgb(226 87 76/.4)}}
-#line{width:100%;height:clamp(180px,34svh,300px);display:block;border-radius:14px;background:#b9dae6}
 .ghost{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 20px;border:1px solid var(--ink);border-radius:12px;background:transparent;color:var(--ink)!important;font:700 var(--body)/1.2 Figtree,sans-serif;text-decoration:none}
 .kept{display:flex;flex-wrap:wrap;gap:14px}
-.coach summary{min-height:44px;padding:10px 0;cursor:pointer;font-weight:600;font-size:var(--sm)}
-.coach pre{margin:14px 0 0;max-height:240px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8125rem;line-height:1.45;color:var(--muted)}
+.player summary{min-height:44px;padding:10px 0;cursor:pointer;font-weight:600;font-size:var(--sm)}
+.player pre{margin:14px 0 0;max-height:240px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8125rem;line-height:1.45;color:var(--muted)}
 
+/* A video opened by clips.js. */
+.clip{margin:10px 0 18px;display:grid;gap:12px;max-width:640px}
+.steps>li>.clip{grid-column:2/-1;margin-bottom:4px}
+.screen{aspect-ratio:16/9;background:#0e1f49;border-radius:12px;overflow:hidden}.screen iframe{width:100%;height:100%;border:0;display:block}
+.clip-row{display:flex;flex-wrap:wrap;gap:10px}.clip .ghost{min-height:44px;padding:9px 14px;font-size:var(--sm)}
+.watch .plays b::before{content:"";display:inline-block;border:solid transparent;border-width:.36em 0 .36em .58em;border-left-color:currentColor;margin-right:.4em}
 .watch{display:grid;gap:2px}
-.watch a{display:grid;grid-template-columns:3.6em 1fr;gap:10px;align-items:baseline;padding:10px 0;min-height:44px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}
+.watch li>a{display:grid;grid-template-columns:4.5em 1fr;gap:10px;align-items:baseline;padding:10px 0;min-height:44px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}
 .watch b{color:var(--link);text-decoration:underline;text-underline-offset:.18em}
 .night .watch b{color:#bfe0ff}
 .watch a:hover span{text-decoration:underline;text-underline-offset:.18em}
-.big a{padding:16px 0}
+.big li>a{padding:16px 0}
 table{border-collapse:collapse;width:100%;text-align:left;font-size:var(--sm);line-height:1.45}
 th,td{padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:baseline;font-weight:400}
 thead th{font-weight:700}th:first-child{width:32%}
@@ -224,7 +230,7 @@ dialog ul{display:grid;gap:10px}
   .go .cta,.go>.ghost,.kept{width:100%}.kept .ghost{flex:1}.go .time{order:0}
   .segmented span{padding:10px 13px}
 }
-@media (max-width:480px){#top-bar{padding-left:14px;gap:6px}.wordmark{font-size:1.125rem}.actions{gap:6px}.actions button{padding:8px 10px;font-size:.875rem}}
+@media (max-width:480px){#top-bar{padding-left:14px;gap:6px}.wordmark{font-size:1.125rem}.actions{gap:6px}.mic-on .wordmark{visibility:hidden;width:0}.actions button{padding:8px 10px;font-size:.875rem}}
 /* Upright screens: words on top, the picture in the lower part, its sky running on above it. */
 @media (max-aspect-ratio:1/1){
   .scene{height:120svh}

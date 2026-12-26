@@ -8,14 +8,16 @@
 <meta name="theme-color" content="#c1dee9">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314306f'/%3E%3Cpath d='M7 10l9-4 4 5v16' fill='none' stroke='%23fbf4ec' stroke-width='6'/%3E%3Cpath d='M7 10l9-4 4 5v16' fill='none' stroke='%23e2574c' stroke-width='6' stroke-dasharray='4 4'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/baloo2.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=10">
-<script src="guide.js?v=2" defer></script>
-<script src="app.js?v=6" defer></script>
+<link rel="stylesheet" href="styles.css?v=11">
+<script src="guide.js?v=3" defer></script>
+<script src="app.js?v=7" defer></script>
 <script src="straw.js" defer></script>
-<script src="listen.js?v=2" defer></script>
-<script src="coach.js?v=2" defer></script>
+<script src="listen.js?v=3" defer></script>
+<script src="sound.js?v=1" defer></script>
 <script src="take.js" defer></script>
 <script src="ask-larry.js" defer></script>
+<script src="player.js?v=1" defer></script>
+<script src="clips.js?v=1" defer></script>
 <script src="spectrum.js?v=3" defer></script>
 <script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
 <script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
@@ -67,7 +69,7 @@
       <figcaption id="folds-say" aria-live="polite"></figcaption>
     </figure>
     <ul class="watch">
-      <li><a href="https://www.youtube.com/watch?v=pBaZV_hMF1g&amp;t=183s"><b>3:03</b> <span>Real vocal folds in slow motion, then a slide at 3:18. Shows the inside of a throat. Fauquier ENT</span></a></li>
+      <li><a data-end="223" href="https://www.youtube.com/watch?v=pBaZV_hMF1g&amp;t=183s"><b>3:03</b> <span>Real vocal folds in slow motion, then a slide at 3:18. Shows the inside of a throat. Fauquier ENT</span></a></li>
     </ul>
     </div>
   </div>
@@ -105,7 +107,7 @@
       <figcaption id="way-say" aria-live="polite"></figcaption>
     </figure>
     <ul class="watch">
-      <li><a href="https://www.youtube.com/watch?v=JNPOAgGMK9o&amp;t=161s"><b>2:41</b> <span>Slides through a wide straw in water. Rotherham NHS</span></a></li>
+      <li><a data-end="200" href="https://www.youtube.com/watch?v=JNPOAgGMK9o&amp;t=161s"><b>2:41</b> <span>Slides through a wide straw in water. Rotherham NHS</span></a></li>
     </ul>
     </div>
   </div>
@@ -128,16 +130,17 @@
     </div>
 
     <div class="player" id="player">
-      <div class="cue" id="cue"><p class="now" id="now">Ready when you are</p><p id="next">Copy the tone with your own "oo". Go only as high and as low as feels easy.</p></div>
-      <canvas id="hills" role="img" aria-label="Paper hills that rise and fall with the guide tone. The gaps between them are for breathing in."></canvas>
+      <div class="cue" id="cue"><p class="lamp" id="lamp" hidden></p><p class="now" id="now"></p><p id="next"></p><p class="vh" id="said" role="status"></p></div>
+      <canvas id="hills" role="img" aria-label="A hill as high as the note is, with a dot that shows where your voice should be. Your own line is drawn over it. The small curve above is the whole workout."></canvas>
+      <p class="small" id="note" hidden></p>
+      <div id="ask" hidden></div>
       <div class="go">
-        <button type="button" class="cta" id="play">Start the guide tone</button>
+        <button type="button" class="cta" id="play">Start the workout</button>
+        <button type="button" class="ghost" id="plain">Without the microphone</button>
+        <span class="kept" id="kept" hidden><button type="button" class="ghost" id="mine">Play mine back</button><a class="ghost" id="save" download="my-humming.wav">Save it</a></span>
+        <button type="button" class="ghost" id="compare" hidden>Compare before and after</button>
         <p class="time"><span id="left">5:00</span> <span class="vh">left</span></p>
         <label class="range">Volume<input type="range" id="vol" min="0" max="100" value="60"></label>
-      </div>
-      <div class="sounds" role="group" aria-labelledby="sounds-h">
-        <p id="sounds-h">Hear one sound at a time</p>
-        <button type="button" class="ghost" data-sound="0" aria-pressed="false">Steady note</button><button type="button" class="ghost" data-sound="1" aria-pressed="false">Slide</button><button type="button" class="ghost" data-sound="2" aria-pressed="false">Hills</button><button type="button" class="ghost" data-sound="3" aria-pressed="false">Song</button>
       </div>
       <div class="sets">
         <fieldset class="segmented"><legend>Minutes</legend>
@@ -145,33 +148,23 @@
         <fieldset class="segmented"><legend>Pitch</legend>
           <label><input type="radio" name="pitch" value="98"><span>Low</span></label><label><input type="radio" name="pitch" value="147" checked><span>Middle</span></label><label><input type="radio" name="pitch" value="196"><span>High</span></label></fieldset>
       </div>
-      <p class="small">The guide is a computer tone. Use it for pitch and timing only: it is not an example of a good voice. Skip a hum whenever you need more air.</p>
-    </div>
-
-    <div class="player coach" id="coach">
-      <h3>Try a slide, and hear how it went</h3>
-      <div class="cue"><p class="lamp" id="lamp" hidden>The microphone is on</p><p class="now" id="c-now" aria-live="polite">Hum like a slow siren</p><p id="c-next">Say "oo" through the straw, start low, and keep humming while the note rises. One breath, no stops.</p></div>
-      <canvas id="line" role="img" aria-label="A line that climbs as the hum rises. A gap in it is a place where the hum stopped."></canvas>
-      <div class="go">
-        <button type="button" class="ghost" id="c-example">Play an example</button>
-        <button type="button" class="cta" id="c-go">Start my turn</button>
-        <span class="kept" id="c-kept" hidden><button type="button" class="ghost" id="c-play">Play mine back</button><a class="ghost" id="c-save" download="my-slide.wav">Save it</a></span>
+      <div class="sounds" role="group" aria-labelledby="sounds-h">
+        <p id="sounds-h">Or practise one sound</p>
+        <button type="button" class="ghost" data-sound="0" aria-pressed="false">Steady note</button><button type="button" class="ghost" data-sound="1" aria-pressed="false">Slide</button><button type="button" class="ghost" data-sound="2" aria-pressed="false">Hills</button><button type="button" class="ghost" data-sound="3" aria-pressed="false">Song</button>
       </div>
-      <p class="small" id="c-note" hidden></p>
-      <p class="small">Hold the phone beside the straw, a hand's width away, so you don't blow on the microphone. The example and the guide tone stay silent while it listens.</p>
-      <p class="small">It can hear your pitch and where the hum stops. It can't hear whether the push comes from your belly or your throat, where you feel the buzz, or whether your voice is healthy. For that, see <a href="#doctor">When to see a doctor</a>.</p>
-      <p class="small">Your sound stays in this page's memory. It is never uploaded, and it is gone when you close the page.</p>
-      <details id="c-details" hidden><summary>Numbers for each try</summary>
-        <button type="button" class="ghost" id="c-copy">Copy the numbers</button><pre id="c-numbers" tabindex="0"></pre></details>
+      <p class="small">You hear each sound once, then the tone goes quiet and it's your turn. Hold the phone beside the straw, so you don't blow on it. Skip a turn whenever you need more air. The tone is made by a computer: copy its pitch, not its voice.</p>
+      <p class="small">The page hears your pitch and where a hum breaks. It can't hear your belly, the buzz, or whether your voice is healthy (<a href="#doctor">when to see a doctor</a>). Your sound is never uploaded, and it is gone when you close the page.<span data-ask-note hidden> Ask Larry sends numbers measured from it, only when you tap it.</span></p>
+      <details id="details" hidden><summary>Numbers for each turn</summary>
+        <button type="button" class="ghost" id="copy">Copy the numbers</button><pre id="numbers" tabindex="0"></pre></details>
     </div>
 
     <div class="split">
       <div class="prose">
         <h3>See it done first</h3>
         <ul class="watch">
-          <li><a href="https://www.youtube.com/watch?v=0xYDvwvmBIM&amp;t=28s"><b>0:28</b> <span>Slides, hills, then a song. Ingo Titze, voice scientist, National Center for Voice and Speech</span></a></li>
-          <li><a href="https://www.youtube.com/watch?v=WvtgFbCgY8E&amp;t=44s"><b>0:44</b> <span>The gentler start, with bubbles in a cup of water. Mayo Clinic speech pathologist</span></a></li>
-          <li><a href="https://www.youtube.com/watch?v=jPi5O6UYEAs&amp;t=113s"><b>1:53</b> <span>Slides in water, then with the straw lifted out at 2:32. Columbia University voice center</span></a></li>
+          <li><a data-end="149" href="https://www.youtube.com/watch?v=0xYDvwvmBIM&amp;t=28s"><b>0:28</b> <span>Slides, hills, then a song. Ingo Titze, voice scientist, National Center for Voice and Speech</span></a></li>
+          <li><a data-end="61" href="https://www.youtube.com/watch?v=WvtgFbCgY8E&amp;t=44s"><b>0:44</b> <span>The gentler start, with bubbles in a cup of water. Mayo Clinic speech pathologist</span></a></li>
+          <li><a data-end="166" href="https://www.youtube.com/watch?v=jPi5O6UYEAs&amp;t=113s"><b>1:53</b> <span>Slides in water, then with the straw lifted out at 2:32. Columbia University voice center</span></a></li>
         </ul>
       </div>
       <div class="prose">
@@ -223,8 +216,8 @@
         <h2>Hear the difference</h2>
         <p>In this Purdue University practice session, the same word is said twice: first squeezed in the throat on purpose, then resonant. These are real people, not generated voices.</p>
         <ul class="watch big">
-          <li><a href="https://www.youtube.com/watch?v=5zOBe3A1cwA&amp;t=795s"><b>13:15</b> <span>"Mary", pressed in the throat</span></a></li>
-          <li><a href="https://www.youtube.com/watch?v=5zOBe3A1cwA&amp;t=815s"><b>13:35</b> <span>"Mary", resonant</span></a></li>
+          <li><a data-end="799" href="https://www.youtube.com/watch?v=5zOBe3A1cwA&amp;t=795s"><b>13:15</b> <span>"Mary", pressed in the throat</span></a></li>
+          <li><a data-end="820" href="https://www.youtube.com/watch?v=5zOBe3A1cwA&amp;t=815s"><b>13:35</b> <span>"Mary", resonant</span></a></li>
         </ul>
         <figure id="effort">
           <svg viewBox="0 0 400 316" role="img" aria-label="Two drawings side by side with the same sound coming out. Pressed: a big push from the lungs, and the folds hit hard. Resonant: a small push from the lungs, and the folds barely touch.">
@@ -248,7 +241,7 @@
     <h2>Find it, one step at a time</h2>
     <ol class="steps">
       <li><div><h3>Hum</h3><p>Rest your hands on your cheeks. Make an easy "mmm" at the pitch you talk at.</p></div>
-        <ul class="watch"><li><a href="https://www.youtube.com/watch?v=5zOBe3A1cwA&amp;t=145s"><b>2:25</b> <span>Purdue</span></a></li><li><a href="https://www.youtube.com/watch?v=g1SNE84svMo&amp;t=100s"><b>1:40</b> <span>Columbia</span></a></li></ul>
+        <ul class="watch"><li><a data-end="153" href="https://www.youtube.com/watch?v=5zOBe3A1cwA&amp;t=145s"><b>2:25</b> <span>Purdue</span></a></li><li><a data-end="107" href="https://www.youtube.com/watch?v=g1SNE84svMo&amp;t=100s"><b>1:40</b> <span>Columbia</span></a></li></ul>
         <div class="sg" id="spectrum">
           <h3>See your voice</h3>
           <fieldset class="sg-modes"><legend class="vh">What to do</legend>
@@ -303,13 +296,13 @@
           </div>
         </div></li>
       <li><div><h3>Slide the hum</h3><p>Go up and back down, and notice where the buzz is strongest.</p></div>
-        <ul class="watch"><li><a href="https://www.youtube.com/watch?v=qwylUxmUacQ&amp;t=34s"><b>0:34</b> <span>County Durham NHS</span></a></li><li><a href="https://www.youtube.com/watch?v=g1SNE84svMo&amp;t=109s"><b>1:49</b> <span>Columbia</span></a></li></ul></li>
+        <ul class="watch"><li><a data-end="58" href="https://www.youtube.com/watch?v=qwylUxmUacQ&amp;t=34s"><b>0:34</b> <span>County Durham NHS</span></a></li><li><a data-end="120" href="https://www.youtube.com/watch?v=g1SNE84svMo&amp;t=109s"><b>1:49</b> <span>Columbia</span></a></li></ul></li>
       <li><div><h3>Open it into a vowel</h3><p>"Mmmay, mmmee, mmmah." Hold each m, then keep the same feeling as your mouth opens.</p></div>
-        <ul class="watch"><li><a href="https://www.youtube.com/watch?v=5zOBe3A1cwA&amp;t=242s"><b>4:02</b> <span>Purdue</span></a></li><li><a href="https://www.youtube.com/watch?v=g1SNE84svMo&amp;t=123s"><b>2:03</b> <span>Columbia</span></a></li></ul></li>
+        <ul class="watch"><li><a data-end="263" href="https://www.youtube.com/watch?v=5zOBe3A1cwA&amp;t=242s"><b>4:02</b> <span>Purdue</span></a></li><li><a data-end="146" href="https://www.youtube.com/watch?v=g1SNE84svMo&amp;t=123s"><b>2:03</b> <span>Columbia</span></a></li></ul></li>
       <li><div><h3>Say words full of m</h3><p>"Man in the moon." "Monday morning." "My mama made muffins." Stretch the m at first.</p></div>
-        <ul class="watch"><li><a href="https://www.youtube.com/watch?v=qwylUxmUacQ&amp;t=135s"><b>2:15</b> <span>County Durham NHS</span></a></li><li><a href="https://www.youtube.com/watch?v=g1SNE84svMo&amp;t=146s"><b>2:26</b> <span>Columbia</span></a></li></ul></li>
+        <ul class="watch"><li><a data-end="158" href="https://www.youtube.com/watch?v=qwylUxmUacQ&amp;t=135s"><b>2:15</b> <span>County Durham NHS</span></a></li><li><a data-end="166" href="https://www.youtube.com/watch?v=g1SNE84svMo&amp;t=146s"><b>2:26</b> <span>Columbia</span></a></li></ul></li>
       <li><div><h3>Just talk</h3><p>Say something you would really say. If the buzz fades, go back to the hum and try again.</p></div>
-        <ul class="watch"><li><a href="https://www.youtube.com/watch?v=g1SNE84svMo&amp;t=173s"><b>2:53</b> <span>Columbia</span></a></li></ul></li>
+        <ul class="watch"><li><a data-end="183" href="https://www.youtube.com/watch?v=g1SNE84svMo&amp;t=173s"><b>2:53</b> <span>Columbia</span></a></li></ul></li>
     </ol>
     <div class="split">
       <div class="prose"><h3>Does it help?</h3>
@@ -408,7 +401,7 @@
     <li><a href="https://pubmed.ncbi.nlm.nih.gov/41796455/">Resonant voice review, 2026</a>. Eight trials, 321 people.</li>
   </ul>
   <h3>Videos</h3>
-  <p>We checked each start time against the video's captions, its sound or its picture.</p>
+  <p>We checked each start time against the video's captions, its sound or its picture. A video loads from YouTube only when you tap it.</p>
   <ul>
     <li><a href="https://www.youtube.com/watch?v=5zOBe3A1cwA">Purdue Center for Voice Clinical Practicum</a>. A demonstration of a first resonant voice session.</li>
     <li><a href="https://www.youtube.com/watch?v=g1SNE84svMo">Columbia, Forward Resonance</a> and <a href="https://www.youtube.com/watch?v=jPi5O6UYEAs">Semi Occluded Vocal Tract Exercises</a>.</li>

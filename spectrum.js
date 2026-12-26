@@ -2,7 +2,7 @@
    Four ways to use it: live, a guided walk up and down, and two pairs of takes side by side. What the numbers mean is in take.js.
    Pictures and plain numbers only: nothing in here says whether a voice is good. */
 (() => {
-  const $ = (id) => document.getElementById(id), L = window.StrawListen, T = window.StrawTake, { ROWS, HOP, heightOf } = T;
+  const $ = (id) => document.getElementById(id), L = window.StrawListen, T = window.StrawTake, S = window.Sound, { ROWS, HOP, heightOf } = T;
   const LIVE_SECONDS = 6;
   const TOP = -30, RANGE = 50, FAINT = -62; // dB: the brightest colour starts here, how far down it stays visible, and what counts as silence
   const BAND = [2000, 3500]; // Hz, where Smith (2005) measured more energy in resonant voice
@@ -117,27 +117,16 @@
   for (const r of document.querySelectorAll('[name=sg-mode]')) r.onchange = () => setMode(r.value);
 
   /* ---- The microphone ---- */
-  // ponytail: session, newContext, REFUSED and the start-up in listen() are copied from coach.js, which was being replaced at the time. Merge them with the workout's microphone code.
-  const session = (type) => { try { if (navigator.audioSession) navigator.audioSession.type = type; } catch { /* only Safari has it */ } };
-  const newContext = () => new (window.AudioContext || window.webkitAudioContext)();
-  const REFUSED = {
-    NotAllowedError: ['The microphone is blocked', 'Allow it for this page in your browser\'s settings, then try again. The rest of the page works without it.'],
-    NotFoundError: ['No microphone found', 'Plug one in or connect a headset, then try again.'],
-    NotReadableError: ['Another app is using the microphone', 'Close it, or end the call, then try again.'],
-  };
   /** Without a slot it only draws or walks up and down, and keeps no sound. With one it records a short take. */
-  async function listen(slot = null) {
+  function listen(slot = null) {
     const walking = !slot && mode === 'walk';
-    if (!navigator.mediaDevices?.getUserMedia) { say('This browser can\'t use a microphone here', 'Open the page over https in Safari, Edge or Chrome. The rest works without it.'); return; }
     tell(new Event('guide-start')); tell(new CustomEvent('coach-sound', { detail: { mic: false, on: true } })); // the mic coach and the guide tone go quiet first
-    session('play-and-record'); // left on "playback", an iPhone refuses the microphone
-    const button = slot ? slot.rec : $('sg-go'), label = button.textContent, ctx = newContext(), chunks = [], cols = []; ctx.resume().catch(() => {}); // must start inside the tap
-    let stream = null, node = null, watch = 0, lock = null, heardAt = 0, pic = live;
+    const button = slot ? slot.rec : $('sg-go'), label = button.textContent, ctx = S.context(), chunks = [], cols = [];
+    let input = null, lock = null, pic = live;
     const me = busy = { mic: true, stop(why = null) {
       if (busy !== me) return;
-      busy = null; clearInterval(watch); if (node) { node.disconnect(); if (node.port) node.port.onmessage = null; node.onaudioprocess = null; }
-      stream?.getTracks().forEach((t) => t.stop()); ctx.close().catch(() => {}); lock?.then((l) => l?.release()).catch(() => {});
-      session('playback'); button.textContent = label; button.classList.remove('stop'); show(false, false);
+      busy = null; input?.close(); ctx.close().catch(() => {}); lock?.then((l) => l?.release()).catch(() => {});
+      button.textContent = label; button.classList.remove('stop'); show(false, false);
       if (slot) paintTakes();
       if (why) say(...why);
       else if (slot && cols.length) keep(slot, cols, chunks, ctx.sampleRate);
@@ -148,42 +137,29 @@
     } };
     button.textContent = slot ? 'Stop' : 'Stop the microphone'; button.classList.add('stop'); $('sg-now').parentElement.scrollIntoView({ block: 'start' }); // the words, the picture and Stop then fit one phone screen
     say('Allow the microphone', 'Your browser may ask you first.');
-    try {
-      stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: { ideal: 1 } } });
-      if (busy !== me) { stream.getTracks().forEach((t) => t.stop()); return; } // stopped while the browser was asking
-      show(true, true);
-      const column = T.columns(ctx.sampleRate), most = Math.round((modeOf(slot)?.seconds || 0) * ctx.sampleRate / HOP), span = Math.round(LIVE_SECONDS * ctx.sampleRate / HOP);
-      if (slot) pic = { cols, span: most }; else if (walking) walk = T.newWalk(ctx.sampleRate); else live = pic = { cols: [], span, rate: ctx.sampleRate, room: null };
-      const heard = (chunk) => {
-        if (busy !== me) return;
-        heardAt = performance.now(); const col = column(chunk);
-        if (walking) { walk.push(col); if (!cols.length) cols.push(col); if (walk.phase === 'done') me.stop(); return; }
-        if (!slot) { live.cols.push(col); if (live.cols.length > span) live.cols.shift(); if (!cols.length) cols.push(col); return; } // only a sign that something was heard
-        cols.push(col); chunks.push(new Float32Array(chunk)); if (cols.length >= most) me.stop();
-      };
-      const source = ctx.createMediaStreamSource(stream);
-      if (ctx.audioWorklet) {
-        await ctx.audioWorklet.addModule('mic-tap.js'); if (busy !== me) return;
-        node = new AudioWorkletNode(ctx, 'mic-tap', { channelCount: 1, channelCountMode: 'explicit' }); node.port.onmessage = (e) => heard(e.data);
-      } else { node = ctx.createScriptProcessor(HOP, 1, 1); node.onaudioprocess = (e) => heard(e.inputBuffer.getChannelData(0)); }
-      // Browsers only run what leads to the speaker. This path carries silence.
-      const mute = ctx.createGain(); mute.gain.value = 0; source.connect(node).connect(mute).connect(ctx.destination);
-      await ctx.resume(); if (busy !== me) return;
-    } catch (e) { me.stop(REFUSED[e.name] || ['The microphone didn\'t start', `Close other apps that use it, reload the page and try again. (${e.name})`]); return; }
-    lock = navigator.wakeLock?.request('screen').catch(() => null);
-    const cut = ['The microphone was cut off', 'A call or another app may have taken it. Tap to try again.'];
-    for (const t of stream.getTracks()) t.onended = () => me.stop(cut);
-    heardAt = performance.now(); watch = setInterval(() => { if (performance.now() - heardAt > 3000) me.stop(cut); }, 500); // something took the microphone
-    if (slot) say(...slot.how); else if (!walking) say('Quiet for a second, then hum', 'Then open the "mmm" into "ee". New sound comes in at the right.');
-    let word = '', next = 0;
-    const draw = () => {
+    const column = T.columns(ctx.sampleRate), most = Math.round((modeOf(slot)?.seconds || 0) * ctx.sampleRate / HOP), span = Math.round(LIVE_SECONDS * ctx.sampleRate / HOP);
+    if (slot) pic = { cols, span: most }; else if (walking) walk = T.newWalk(ctx.sampleRate); else live = pic = { cols: [], span, rate: ctx.sampleRate, room: null };
+    const heard = (chunk) => {
       if (busy !== me) return;
-      if (!walking) paintLive(slot?.canvas, pic);
-      else if (walk.word !== word) { word = walk.word; say(word, walk.phase === 'quiet' ? 'Hearing how loud your room is. Breathe in.' : 'Breathe whenever you like. It waits for you.'); }
-      if (performance.now() > next) { next = performance.now() + 150; if (walking) paintWalk(); else if (!slot) count(); }
-      requestAnimationFrame(draw);
+      const col = column(chunk);
+      if (walking) { walk.push(col); if (!cols.length) cols.push(col); if (walk.phase === 'done') me.stop(); return; }
+      if (!slot) { live.cols.push(col); if (live.cols.length > span) live.cols.shift(); if (!cols.length) cols.push(col); return; } // only a sign that something was heard
+      cols.push(col); chunks.push(chunk); if (cols.length >= most) me.stop();
     };
-    draw();
+    const ready = () => {
+      lock = navigator.wakeLock?.request('screen').catch(() => null); show(true, true);
+      if (slot) say(...slot.how); else if (!walking) say('Quiet for a second, then hum', 'Then open the "mmm" into "ee". New sound comes in at the right.');
+      let word = '', next = 0;
+      const draw = () => {
+        if (busy !== me) return;
+        if (!walking) paintLive(slot?.canvas, pic);
+        else if (walk.word !== word) { word = walk.word; say(word, walk.phase === 'quiet' ? 'Hearing how loud your room is. Breathe in.' : 'Breathe whenever you like. It waits for you.'); }
+        if (performance.now() > next) { next = performance.now() + 150; if (walking) paintWalk(); else if (!slot) count(); }
+        requestAnimationFrame(draw);
+      };
+      draw();
+    };
+    input = S.openMic(ctx, { heard, ready, failed: (why) => me.stop(why) });
   }
 
   /** Cuts the silence off both ends and puts the take in its place. */
@@ -200,7 +176,7 @@
     if (!other) say('Two takes, side by side', 'Say how much effort it took, then play each one.'); else say('Got it', slot.name === 'before' ? 'Say how much effort it took. Then hum through the straw, and record "after".' : `Say how much effort it took, then record the ${other.name} one.`);
   }
   function playTake(slot) {
-    session('playback'); tell(new Event('guide-start')); show(false, true);
+    S.session('playback'); tell(new Event('guide-start')); show(false, true);
     const { sound, seconds } = slot.take, me = busy = { stop() { if (busy !== me) return; busy = null; sound.pause(); sound.onended = null; slot.play.textContent = 'Play'; paintTakes(); show(false, false); } };
     sound.currentTime = 0; sound.onended = me.stop; slot.play.textContent = 'Stop'; sound.play().catch(me.stop);
     const ride = () => { if (busy !== me) return; paintTakes(slot, sound.currentTime / seconds); requestAnimationFrame(ride); };
