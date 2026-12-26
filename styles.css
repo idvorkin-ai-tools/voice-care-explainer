@@ -130,6 +130,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 @keyframes lamp{to{box-shadow:0 0 0 7px rgb(226 87 76/.4)}}
 .ghost{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 20px;border:1px solid var(--ink);border-radius:12px;background:transparent;color:var(--ink)!important;font:700 var(--body)/1.2 Figtree,sans-serif;text-decoration:none}
 .kept{display:flex;flex-wrap:wrap;gap:14px}
+.fold summary{min-height:44px;padding:9px 0;cursor:pointer;font-weight:700}.fold[open]>summary{margin-bottom:10px}.fold>p+p{margin-top:12px}
 .player summary{min-height:44px;padding:10px 0;cursor:pointer;font-weight:600;font-size:var(--sm)}
 .player pre{margin:14px 0 0;max-height:240px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8125rem;line-height:1.45;color:var(--muted)}
 
