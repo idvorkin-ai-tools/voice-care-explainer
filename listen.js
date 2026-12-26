@@ -174,6 +174,6 @@
     return v.buffer;
   }
 
-  const api = { LIMITS, newTry, wav, note, semis };
+  const api = { LIMITS, tracker, newTry, wav, note, semis };
   if (typeof module !== 'undefined') module.exports = api; else window.StrawListen = api;
 })();

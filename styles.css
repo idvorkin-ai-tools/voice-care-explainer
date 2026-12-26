@@ -149,11 +149,10 @@ thead th{font-weight:700}th:first-child{width:32%}
 .steps .watch a{padding:6px 0;border:0}
 .steps .watch{gap:0}
 /* The picture of the voice, spectrum.js */
-.sg{--ink:#f3f7ff;--link:#bfe0ff;grid-column:1/-1;margin-top:12px;padding:clamp(16px,3vw,32px);border-radius:24px;background:#0e2456;color:var(--ink);display:grid;gap:16px;scroll-margin-top:72px}
+.sg{--ink:#f3f7ff;--page:#0e2456;--muted:#bccbec;--link:#bfe0ff;grid-column:1/-1;margin-top:12px;padding:clamp(16px,3vw,32px);border-radius:24px;background:#0e2456;color:var(--ink);display:grid;gap:16px;scroll-margin-top:72px}
 .sg>*{min-width:0}
 .sg h3{font:700 1.375rem/1.2 var(--display)}
-.sg-cue{min-height:5.6rem;display:grid;gap:4px;align-content:start}
-.sg .sg-cue-take{min-height:5.2rem}
+.sg-cue{scroll-margin-top:68px;min-height:5.6rem;display:grid;gap:4px;align-content:start}
 .sg .sg-now{font:700 clamp(1.5rem,3vw,2rem)/1.15 var(--display);max-width:none}
 .sg-lamp{display:flex;align-items:center;gap:10px;font-weight:700}
 .sg-lamp::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--coral);animation:lamp 1.2s ease-in-out infinite alternate}
@@ -166,8 +165,33 @@ thead th{font-weight:700}th:first-child{width:32%}
 .sg-pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,24px)}
 .sg-pair>div{display:grid;gap:8px;min-width:0}
 .sg-row{display:flex;gap:8px}.sg-row button{flex:1 1 0;min-width:0;padding:10px 4px;font-size:var(--sm)}
+.sg [data-mode]{min-width:0}.sg div[data-mode]:not([hidden]){display:grid;gap:12px}
+.sg-modes{border:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;min-width:0}
+.sg-modes label{position:relative;display:grid;cursor:pointer}
+.sg-modes input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.sg-modes span{display:grid;place-items:center;min-height:52px;padding:6px 10px;border:1px solid var(--ink);border-radius:12px;font-weight:600;font-size:var(--sm);line-height:1.2;text-align:center}
+.sg-modes input:checked+span{background:var(--ink);color:var(--page)}
+.sg-modes input:focus-visible+span{outline:3px solid var(--coral);outline-offset:3px}
+.sg #sg-curve{height:280px}
+.sg-nums{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}
+.sg-nums dt,.sg-facts dt{font-size:var(--sm);color:var(--muted)}.sg-nums dd,.sg-facts dd{margin:0;font-size:var(--sm);line-height:1.35}
+.sg-nums dd{min-height:5.9rem}.sg-nums b{display:block;font:700 2.75rem/1.1 var(--display)}
+.sg-nums.old b{opacity:.55}
+.sg-facts{margin:0;display:grid;gap:4px}.sg-facts div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px}.sg-facts dd{font-weight:700}
+.sg .sg-said{font-weight:700;max-width:60ch}
+.sg-effort{display:grid;gap:10px;max-width:560px}.sg-effort>p:first-child{font-weight:700}
+#sg-effort-row{display:grid;grid-template-columns:repeat(10,1fr);gap:8px}
+.sg #sg-effort-row button{padding:0;min-width:44px}.sg #sg-effort-row [aria-pressed=true]{background:var(--ink);color:var(--page)}
+.sg-ends{display:flex;justify-content:space-between;font-size:var(--sm);color:var(--muted)}
 .sg-words{display:grid;gap:12px}.sg .sg-words p{max-width:66ch}
+@media (max-width:640px){.sg-modes{grid-template-columns:1fr 1fr}#sg-effort-row{grid-template-columns:repeat(5,1fr)}}
 @media (max-width:480px){.sg .sg-main{width:100%}}
+
+/* The Ask Larry button, ask-larry.js */
+.ask{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.ask button{min-height:48px;padding:10px 20px;border:1px solid var(--ink);border-radius:12px;background:transparent;color:var(--ink)}
+.ask button:disabled{opacity:.45;cursor:default}
+.ask p{flex:1 1 14em;font-size:var(--sm);line-height:1.4}.ask [role=status]{flex-basis:100%;font-weight:700}
 
 .day{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:clamp(28px,4vw,56px)}
 .day ul,.plain{display:grid;gap:12px}
