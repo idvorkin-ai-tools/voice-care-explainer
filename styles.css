@@ -68,6 +68,12 @@ button,.cta{font:700 var(--body)/1.2 Figtree,sans-serif;cursor:pointer;border-ra
 #folds figcaption{min-height:6em;max-width:44ch;text-align:center;font-size:var(--sm);line-height:1.5;color:var(--muted)}
 #folds .segmented span{padding:10px clamp(8px,2.4vw,16px)}
 #fold-note{fill:var(--ink)}#fold-note text{font-size:18px;font-weight:600}#fold-note path{stroke:var(--line);stroke-width:4;stroke-linecap:round}
+#effort{display:grid;gap:8px;justify-items:center;margin-top:12px}
+#effort svg{width:min(100%,400px);height:auto;display:block}
+#effort text{fill:var(--ink);font-size:16px;text-anchor:middle}#effort .b{font-weight:700;font-size:19px}
+#effort .wave path,#effort .hit path{fill:none;stroke:var(--link);stroke-width:4;stroke-linecap:round}#effort .hit path{stroke:#e2574c}
+#effort .fold{fill:#f3b8a6;stroke:var(--ink);stroke-width:2}#effort .push{fill:#7cc4ea}
+#effort figcaption{font-size:var(--sm);color:var(--muted)}
 .see{display:grid;gap:12px}
 @media (min-width:1000px){#why>.split{grid-template-columns:1.25fr 1fr}#why .prose{max-width:68ch}}
 @media (max-width:480px){#folds{gap:12px}#folds svg{width:260px}#fold-note text{font-size:21px}}
