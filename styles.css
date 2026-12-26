@@ -65,9 +65,15 @@ button,.cta{font:700 var(--body)/1.2 Figtree,sans-serif;cursor:pointer;border-ra
 
 #folds{display:grid;gap:18px;justify-items:center}
 #folds svg{width:min(100%,400px);height:auto;display:block}
-#folds figcaption{min-height:6em;max-width:44ch;text-align:center;font-size:var(--sm);line-height:1.5;color:var(--muted)}
+#folds figcaption{min-height:4.5em;max-width:44ch;text-align:center;font-size:var(--sm);line-height:1.5;color:var(--muted)}
 #folds .segmented span{padding:10px clamp(8px,2.4vw,16px)}
-#fold-note{fill:var(--ink)}#fold-note text{font-size:18px;font-weight:600}#fold-note path{stroke:var(--line);stroke-width:4;stroke-linecap:round}
+#way{display:grid;gap:14px;justify-items:center}
+#way>svg{width:min(100%,440px);height:auto;display:block}
+#way text{fill:var(--ink);font-size:17px;font-weight:600;text-anchor:middle}#ring-note text[text-anchor=end]{text-anchor:end}#ring-note text[text-anchor=start]{text-anchor:start}
+#way .skin{fill:#f3b8a6}#way .lung{fill:#fbf4ec}#way .way{fill:#0e1f49}#held{fill:#7cc4ea}#air-dots{fill:#a9dcf7}#way .fold{fill:#fbf4ec;stroke:#e2574c;stroke-width:2}
+#way .hit{fill:none;stroke:#ffb347;stroke-width:4;stroke-linecap:round}#way #ring-hit{stroke-width:12}#way .lead{stroke:var(--ink);stroke-width:1.5}
+#the-straw path{fill:#4a6fb5;stroke:#e2574c;stroke-width:2.5}#ring-note path{stroke:var(--ink);stroke-width:3;stroke-linecap:round}#ring-note circle{fill:var(--ink)}
+#way figcaption{min-height:4.5em;max-width:44ch;text-align:center;font-size:var(--sm);line-height:1.5;color:var(--muted)}
 #effort{display:grid;gap:8px;justify-items:center;margin-top:12px}
 #effort svg{width:min(100%,400px);height:auto;display:block}
 #effort text{fill:var(--ink);font-size:16px;text-anchor:middle}#effort .b{font-weight:700;font-size:19px}
@@ -75,8 +81,8 @@ button,.cta{font:700 var(--body)/1.2 Figtree,sans-serif;cursor:pointer;border-ra
 #effort .fold{fill:#f3b8a6;stroke:var(--ink);stroke-width:2}#effort .push{fill:#7cc4ea}
 #effort figcaption{font-size:var(--sm);color:var(--muted)}
 .see{display:grid;gap:12px}
-@media (min-width:1000px){#why>.split{grid-template-columns:1.25fr 1fr}#why .prose{max-width:68ch}}
-@media (max-width:480px){#folds{gap:12px}#folds svg{width:260px}#fold-note text{font-size:21px}}
+@media (min-width:1000px){#why>.split,#why-straw>.split{grid-template-columns:1.25fr 1fr}#why .prose,#why-straw .prose{max-width:68ch}}
+@media (max-width:480px){#folds{gap:12px}#folds svg{width:260px}}
 .segmented{border:1px solid var(--ink);border-radius:12px;display:flex;width:fit-content;max-width:100%;overflow:hidden}
 .segmented label{position:relative;cursor:pointer;display:flex}
 .segmented label+label{border-left:1px solid var(--ink)}

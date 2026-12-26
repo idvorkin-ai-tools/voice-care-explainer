@@ -35,23 +35,17 @@
     quiet: { gap: 62, swing: 0, say: 'Quiet: the folds rest apart so you can breathe.' },
     easy: { gap: 7, swing: 7, say: 'Easy voice: the folds just meet, over and over. Slowed down so you can see it.' },
     pressed: { gap: -10, swing: 13, say: 'Pressed voice: the folds are held tight and pushed apart by force. Slowed down so you can see it.' },
-    straw: { gap: 10, swing: 7, straw: 1, say: 'With a straw: the folds touch lightly, with air (blue) between them, as in a computer model. High notes stretch them longer and tighter; low notes let them go loose.' },
   };
-  let fold = FOLDS.easy, gap = fold.gap, straw = 0;
+  /** One fold, seen from above. s: -1 left, 1 right. flat: 0 hinged at the top, 1 side by side. straw.js draws with it too. */
+  window.foldShape = (s, g, flat = 0) => {
+    const x = (d) => 200 + s * d;
+    return `M${x(1 + (g - 1) * flat)} 34 Q${x(g * 0.9)} 120 ${x(g)} 300 L${x(g + 64)} 330 Q${x(98)} 170 ${x(46)} 14 Z`;
+  };
+  let fold = FOLDS.easy, gap = fold.gap;
   function drawFolds(ms) {
     gap += (fold.gap - gap) * (still ? 1 : 0.12);
-    straw += ((fold.straw || 0) - straw) * (still ? 1 : 0.12); // 0 to 1: folds side by side, air between, room for the note below
-    const note = still ? 0.5 : 0.5 - Math.cos(ms / 1100) / 2; // the slide: 0 low, 1 high
     const g = Math.max(1, gap + (still ? 0 : Math.sin(ms / 170) * fold.swing));
-    for (const [id, s] of [['fold-l', -1], ['fold-r', 1]]) {
-      const x = (d) => 200 + s * d;
-      $(id).setAttribute('d', `M${x(1 + (g - 1) * straw)} 34 Q${x(g * 0.9)} 120 ${x(g)} 300 L${x(g + 64)} 330 Q${x(98)} 170 ${x(46)} 14 Z`);
-    }
-    $('fold-air').setAttribute('d', `M${200 - g - 2} 30H${200 + g + 2}V340H${200 - g - 2}Z`);
-    $('fold-air').style.opacity = $('fold-note').style.opacity = straw;
-    const wide = 1 - straw * 0.16 * note, tall = 1 - straw * (0.24 - 0.16 * note);
-    $('throat').setAttribute('transform', `translate(${200 * (1 - wide)} 0) scale(${wide} ${tall})`);
-    $('fold-dot').setAttribute('cx', 120 + 160 * note);
+    $('fold-l').setAttribute('d', foldShape(-1, g)); $('fold-r').setAttribute('d', foldShape(1, g));
   }
   const showFold = () => { fold = FOLDS[document.querySelector('[name=fold]:checked').value]; $('folds-say').textContent = `${fold.say} A simple drawing, not to scale.`; if (still) drawFolds(0); };
   for (const r of document.querySelectorAll('[name=fold]')) r.onchange = showFold;
