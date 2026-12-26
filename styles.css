@@ -137,6 +137,27 @@ thead th{font-weight:700}th:first-child{width:32%}
 .steps p{max-width:52ch}
 .steps .watch a{padding:6px 0;border:0}
 .steps .watch{gap:0}
+/* The picture of the voice, spectrum.js */
+.sg{--ink:#f3f7ff;--link:#bfe0ff;grid-column:1/-1;margin-top:12px;padding:clamp(16px,3vw,32px);border-radius:24px;background:#0e2456;color:var(--ink);display:grid;gap:16px;scroll-margin-top:72px}
+.sg>*{min-width:0}
+.sg h3{font:700 1.375rem/1.2 var(--display)}
+.sg-cue{min-height:5.6rem;display:grid;gap:4px;align-content:start}
+.sg .sg-cue-take{min-height:5.2rem}
+.sg .sg-now{font:700 clamp(1.5rem,3vw,2rem)/1.15 var(--display);max-width:none}
+.sg-lamp{display:flex;align-items:center;gap:10px;font-weight:700}
+.sg-lamp::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--coral);animation:lamp 1.2s ease-in-out infinite alternate}
+.sg canvas{display:block;width:100%;height:260px;border-radius:12px}
+.sg .sg-pair canvas{height:220px}
+.sg button{min-height:48px;padding:10px 12px;border:1px solid var(--ink);background:transparent;color:var(--ink)}
+.sg button:disabled{opacity:.45;cursor:default}
+.sg .sg-main{justify-self:start;min-height:52px;min-width:220px;padding:12px 24px;border-color:var(--coral);background:var(--coral);color:#1a0a12}
+.sg button.stop{border-color:var(--paper);background:var(--paper);color:#14306f}
+.sg-pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,24px)}
+.sg-pair>div{display:grid;gap:8px;min-width:0}
+.sg-row{display:flex;gap:8px}.sg-row button{flex:1 1 0;min-width:0;padding:10px 4px;font-size:var(--sm)}
+.sg-words{display:grid;gap:12px}.sg .sg-words p{max-width:66ch}
+@media (max-width:480px){.sg .sg-main{width:100%}}
+
 .day{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:clamp(28px,4vw,56px)}
 .day ul,.plain{display:grid;gap:12px}
 .day h3{padding-bottom:10px;margin-bottom:16px;border-bottom:3px solid var(--green)}

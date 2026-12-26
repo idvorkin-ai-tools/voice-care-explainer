@@ -8,13 +8,14 @@
 <meta name="theme-color" content="#c1dee9">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314306f'/%3E%3Cpath d='M7 10l9-4 4 5v16' fill='none' stroke='%23fbf4ec' stroke-width='6'/%3E%3Cpath d='M7 10l9-4 4 5v16' fill='none' stroke='%23e2574c' stroke-width='6' stroke-dasharray='4 4'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/baloo2.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 <script src="guide.js?v=2" defer></script>
 <script src="app.js?v=3" defer></script>
 <script src="listen.js" defer></script>
 <script src="coach.js?v=2" defer></script>
-<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+<script src="spectrum.js" defer></script>
 <script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
 </head>
 <body>
 <header id="top-bar" inert>
@@ -192,7 +193,28 @@
     <h2>Find it, one step at a time</h2>
     <ol class="steps">
       <li><div><h3>Hum</h3><p>Rest your hands on your cheeks. Make an easy "mmm" at the pitch you talk at.</p></div>
-        <ul class="watch"><li><a href="https://www.youtube.com/watch?v=5zOBe3A1cwA&amp;t=145s"><b>2:25</b> <span>Purdue</span></a></li><li><a href="https://www.youtube.com/watch?v=g1SNE84svMo&amp;t=100s"><b>1:40</b> <span>Columbia</span></a></li></ul></li>
+        <ul class="watch"><li><a href="https://www.youtube.com/watch?v=5zOBe3A1cwA&amp;t=145s"><b>2:25</b> <span>Purdue</span></a></li><li><a href="https://www.youtube.com/watch?v=g1SNE84svMo&amp;t=100s"><b>1:40</b> <span>Columbia</span></a></li></ul>
+        <div class="sg" id="spectrum">
+          <h3>See your hum</h3>
+          <div class="sg-cue"><p class="sg-lamp" id="sg-lamp" hidden>The microphone is on</p><p class="sg-now" id="sg-now" aria-live="polite">Hum, and watch it draw</p><p id="sg-next">Tap "Show my voice", then make an easy "mmm".</p></div>
+          <canvas id="sg-live" role="img" aria-label="A live picture of your voice. Time runs sideways, height is frequency from 80 to 4000 hertz, and brighter means more energy."></canvas>
+          <button type="button" class="sg-main" id="sg-go">Show my voice</button>
+          <div class="sg-words">
+            <p><b>Reading it.</b> Height is frequency in hertz (Hz), and brighter means more energy. The lowest bright line is your pitch. The lines stacked above it are its overtones.</p>
+          </div>
+          <h3>Compare two ways to say "Mary"</h3>
+          <div class="sg-cue sg-cue-take"><p class="sg-lamp" id="sg-take-lamp" hidden>The microphone is on</p><p id="sg-take-now" aria-live="polite">Record one of each. Four seconds is plenty.</p></div>
+          <div class="sg-pair">
+            <div role="group" aria-labelledby="sg-h-pressed"><p id="sg-h-pressed"><b>Pressed</b></p><canvas id="sg-pressed" role="img" aria-label="Picture of your pressed Mary"></canvas><div class="sg-row"><button type="button" id="sg-rec-pressed" aria-describedby="sg-h-pressed">Record</button><button type="button" id="sg-play-pressed" aria-describedby="sg-h-pressed" disabled>Play</button></div></div>
+            <div role="group" aria-labelledby="sg-h-resonant"><p id="sg-h-resonant"><b>Resonant</b></p><canvas id="sg-resonant" role="img" aria-label="Picture of your resonant Mary"></canvas><div class="sg-row"><button type="button" id="sg-rec-resonant" aria-describedby="sg-h-resonant">Record</button><button type="button" id="sg-play-resonant" aria-describedby="sg-h-resonant" disabled>Play</button></div></div>
+          </div>
+          <div class="sg-words">
+            <p><b>What to look for.</b> When six people said "ee", their resonant voice had more energy from 2,000 to 3,500 Hz than their non-resonant voice (<a href="https://pubmed.ncbi.nlm.nih.gov/16301106/">Smith, 2005</a>). The yellow bar marks that part. "Mary" ends in "ee", so compare the ends.</p>
+            <p>Being louder or closer to the phone brightens the picture too, so keep both the same. Skip the pressed one if your throat is sore.</p>
+            <p>This is a picture, not a grade. It can't show where you feel the buzz, or whether your voice is healthy.</p>
+            <p>Your sound stays in this page's memory. It is never uploaded, and it is gone when you close the page.</p>
+          </div>
+        </div></li>
       <li><div><h3>Slide the hum</h3><p>Go up and back down, and notice where the buzz is strongest.</p></div>
         <ul class="watch"><li><a href="https://www.youtube.com/watch?v=qwylUxmUacQ&amp;t=34s"><b>0:34</b> <span>County Durham NHS</span></a></li><li><a href="https://www.youtube.com/watch?v=g1SNE84svMo&amp;t=109s"><b>1:49</b> <span>Columbia</span></a></li></ul></li>
       <li><div><h3>Open it into a vowel</h3><p>"Mmmay, mmmee, mmmah." Hold each m, then keep the same feeling as your mouth opens.</p></div>
