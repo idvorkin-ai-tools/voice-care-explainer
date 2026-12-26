@@ -8,9 +8,9 @@
 <meta name="theme-color" content="#c1dee9">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314306f'/%3E%3Cpath d='M7 10l9-4 4 5v16' fill='none' stroke='%23fbf4ec' stroke-width='6'/%3E%3Cpath d='M7 10l9-4 4 5v16' fill='none' stroke='%23e2574c' stroke-width='6' stroke-dasharray='4 4'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/baloo2.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 <script src="guide.js?v=2" defer></script>
-<script src="app.js?v=3" defer></script>
+<script src="app.js?v=4" defer></script>
 <script src="listen.js" defer></script>
 <script src="coach.js?v=2" defer></script>
 <script src="spectrum.js" defer></script>
@@ -44,24 +44,34 @@
     <div class="prose">
       <h2>Why hours of talking hurt</h2>
       <p>Your voice comes from two small bands of tissue in your throat, the vocal folds. To speak, they snap together while air from your lungs blows past and makes them shake (<a href="https://www.nidcd.nih.gov/health/taking-care-your-voice">NIDCD</a>, the US health institute for voice).</p>
-      <p>That adds up. Sensors worn by 31 teachers counted about 1,800 separate stretches of voice an hour at work, or one every two seconds (<a href="https://pubmed.ncbi.nlm.nih.gov/17297801/">Titze, 2007</a>).</p>
-      <p>In a lab test, an hour of steady voice use made speech take more effort and made the throat less comfortable (<a href="https://pubmed.ncbi.nlm.nih.gov/31971264/">25 people</a>). In a <a href="https://pubmed.ncbi.nlm.nih.gov/31543208/">10-person test</a>, the push of air needed to start a sound had gone up within 15 minutes.</p>
+      <p>That adds up. Sensors on 31 teachers counted about 1,800 stretches of voice an hour at work, one every two seconds (<a href="https://pubmed.ncbi.nlm.nih.gov/17297801/">Titze, 2007</a>).</p>
+      <p>After an hour of steady voice use in a lab, talking took more effort and the throat felt less comfortable (<a href="https://pubmed.ncbi.nlm.nih.gov/31971264/">25 people</a>). In a <a href="https://pubmed.ncbi.nlm.nih.gov/31543208/">10-person test</a>, the push of air needed to start a sound had gone up within 15 minutes.</p>
       <p>Talking loudly, talking over noise and whispering all add strain, and a cold adds more (<a href="https://www.nidcd.nih.gov/health/taking-care-your-voice">NIDCD</a>).</p>
+      <p><b>Why a straw helps.</b> It holds some air pressure back in your mouth and throat. In a computer model, that pressure reached the space between the folds, and they could make sound with less collision (<a href="https://pubmed.ncbi.nlm.nih.gov/16671856/">Titze, 2006</a>).</p>
+      <p><b>Think of it as a stretch.</b> Your vocal folds get pulled longer and tighter as a note rises, like a guitar string (<a href="https://ncvs.org/?p=8658">NCVS</a>, a US voice research center). A slow slide takes them from slack to tight and back. "You need to stretch and un-press your vocal folds (vocal cords) often," writes voice scientist Ingo Titze (<a href="https://vocology.utah.edu/_resources/documents/intro_a_video_straw_phonation_titze.pdf">2010</a>).</p>
     </div>
+    <div class="see">
     <figure id="folds">
       <svg viewBox="0 0 400 340" role="img" aria-labelledby="folds-say">
         <defs><clipPath id="ring"><ellipse cx="200" cy="170" rx="150" ry="158"/></clipPath></defs>
-        <ellipse cx="200" cy="170" rx="162" ry="168" fill="#e2574c"/>
-        <g clip-path="url(#ring)"><rect width="400" height="340" fill="#0e1f49"/>
-          <path id="fold-l" fill="#fbf4ec"/><path id="fold-r" fill="#fbf4ec"/></g>
+        <g id="throat"><ellipse cx="200" cy="170" rx="162" ry="168" fill="#e2574c"/>
+        <g clip-path="url(#ring)"><rect width="400" height="340" fill="#0e1f49"/><path id="fold-air" fill="#7cc4ea"/>
+          <path id="fold-l" fill="#fbf4ec"/><path id="fold-r" fill="#fbf4ec"/></g></g>
+        <g id="fold-note"><text x="98" y="333" text-anchor="end">Low note</text><path d="M112 327H288"/><circle id="fold-dot" cy="327" r="8"/><text x="302" y="333">High note</text></g>
       </svg>
       <fieldset class="segmented"><legend class="vh">What the vocal folds are doing</legend>
         <label><input type="radio" name="fold" value="quiet"><span>Quiet</span></label>
         <label><input type="radio" name="fold" value="easy" checked><span>Easy voice</span></label>
         <label><input type="radio" name="fold" value="pressed"><span>Pressed voice</span></label>
+        <label><input type="radio" name="fold" value="straw"><span>With a straw</span></label>
       </fieldset>
       <figcaption id="folds-say" aria-live="polite"></figcaption>
     </figure>
+    <ul class="watch">
+      <li><a href="https://www.youtube.com/watch?v=pBaZV_hMF1g&amp;t=183s"><b>3:03</b> <span>Real vocal folds in slow motion, then a slide at 3:18. Shows the inside of a throat. Fauquier ENT</span></a></li>
+      <li><a href="https://www.youtube.com/watch?v=JNPOAgGMK9o&amp;t=161s"><b>2:41</b> <span>Slides through a wide straw in water. Rotherham NHS</span></a></li>
+    </ul>
+    </div>
   </div>
 </section>
 
@@ -70,8 +80,6 @@
     <div class="split">
       <div class="prose">
         <h2>Hum through a straw</h2>
-        <p>The narrow straw holds some air pressure back in your mouth and throat. In computer models, that lets the folds make sound with less collision (<a href="https://pubmed.ncbi.nlm.nih.gov/16671856/">Titze, 2006</a>).</p>
-        <p><b>Think of it as a stretch.</b> Your vocal folds get pulled tighter as a note rises, like a guitar string (<a href="https://ncvs.org/?p=8658">NCVS</a>, a US voice research center). A slow slide takes them from slack to tight and back. Voice scientist Ingo Titze puts it this way: "You need to stretch and un-press your vocal folds (vocal cords) often" (<a href="https://vocology.utah.edu/_resources/documents/intro_a_video_straw_phonation_titze.pdf">Titze, 2010</a>).</p>
         <p><b>It should never hurt.</b> Stop and rest if your throat feels sore, dry or tight (<a href="https://eastsidespeech.com.au/how-to-unlock-vocal-relief-with-the-straw-phonation-exercise/">Eastside Speech</a>, a speech pathology clinic). Stop if you feel dizzy, too. The straw guides we read don't mention dizziness, but breathing out more than you breathe in can cause it (<a href="https://my.clevelandclinic.org/health/symptoms/hyperventilation">Cleveland Clinic</a>).</p>
       </div>
       <ol class="setup">
@@ -299,6 +307,7 @@
     <li><a href="https://www.wwl.nhs.uk/pdfreader/accessiblePDF/cnv-manual-6a3e66547a4f60.54221322">Wrightington, Wigan and Leigh NHS, Lax Vox leaflet</a>. Sit up, loose shoulders, breathe in through the nose, a narrower straw is harder.</li>
     <li><a href="https://eastsidespeech.com.au/how-to-unlock-vocal-relief-with-the-straw-phonation-exercise/">Eastside Speech</a>. Stop if your throat feels sore, dry or tight.</li>
     <li><a href="https://my.clevelandclinic.org/health/symptoms/hyperventilation">Cleveland Clinic, Hyperventilation</a>. Breathing out more than you breathe in can make you dizzy. It is about breathing in general, not straws.</li>
+    <li><a href="https://ncvs.org/?p=8658">National Center for Voice and Speech, How Humans Control Pitch</a>. The folds get longer and tighter as a note rises, like a guitar string or a rubber band.</li>
   </ul>
   <h3>Studies</h3>
   <ul>
@@ -316,7 +325,7 @@
     <li><a href="https://pubmed.ncbi.nlm.nih.gov/41796455/">Resonant voice review, 2026</a>. Eight trials, 321 people.</li>
   </ul>
   <h3>Videos</h3>
-  <p>We checked each start time against the video's captions or its sound.</p>
+  <p>We checked each start time against the video's captions, its sound or its picture.</p>
   <ul>
     <li><a href="https://www.youtube.com/watch?v=5zOBe3A1cwA">Purdue Center for Voice Clinical Practicum</a>. A demonstration of a first resonant voice session.</li>
     <li><a href="https://www.youtube.com/watch?v=g1SNE84svMo">Columbia, Forward Resonance</a> and <a href="https://www.youtube.com/watch?v=jPi5O6UYEAs">Semi Occluded Vocal Tract Exercises</a>.</li>
@@ -324,6 +333,8 @@
     <li><a href="https://www.youtube.com/watch?v=0xYDvwvmBIM">National Center for Voice and Speech, Vocal Straw Exercise</a>. Ingo Titze; the same film as the <a href="https://www.youtube.com/watch?v=asDg7T-WT-0">2009 upload</a> his 2010 article names.</li>
     <li><a href="https://www.youtube.com/watch?v=WvtgFbCgY8E">Mayo Clinic, Bubble phonation</a>.</li>
     <li><a href="https://www.youtube.com/watch?v=eC_BFfTzhYE">Fauquier ENT, Vocal Straw Exercises</a>. Straw sizes, and never breathe in through the straw.</li>
+    <li><a href="https://www.youtube.com/watch?v=pBaZV_hMF1g">Fauquier ENT, Basic Physiology of Human Voice Production</a>. A US clinic. Drawings first, then a silent high-speed film of real vocal folds, credited to Dr. Arick Forrest.</li>
+    <li><a href="https://www.youtube.com/watch?v=JNPOAgGMK9o">The Rotherham NHS Foundation Trust, Lax Vox</a>. A tube in water: bubbles, voice, slides, a tune.</li>
   </ul>
   <p>The paper pictures were generated with Gemini. The guide tone is made in your browser.</p>
 </dialog>
