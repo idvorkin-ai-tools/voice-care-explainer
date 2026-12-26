@@ -48,6 +48,16 @@
     return list;
   }
 
+  /** One sound on its own, to listen to: 0 to 3, in the order of PHASES. The song plays its first two lines. */
+  function sample(i) {
+    const p = PHASES[i], list = []; let t = 0;
+    for (const hum of p.hums.slice(0, 2)) {
+      list.push({ kind: 'breath', from: t, to: t += 0.8, phase: p.name });
+      list.push({ kind: 'hum', from: t, to: t += hum.len, phase: p.name, at: hum.at });
+    }
+    return list;
+  }
+
   /** Puts the whole plan on one oscillator, ahead of time. Works on live and offline contexts. */
   function schedule(ctx, out, list, base, start) {
     const osc = ctx.createOscillator(), env = ctx.createGain();
@@ -69,5 +79,5 @@
     osc.stop(start + list.at(-1).to + .1);
     return osc;
   }
-  window.StrawGuide = { plan, schedule };
+  window.StrawGuide = { plan, sample, schedule };
 })();

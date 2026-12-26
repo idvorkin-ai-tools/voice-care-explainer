@@ -97,7 +97,16 @@
   function reset(a = 'Ready when you are', b = 'Copy the tone with your own "oo". Go only as high and as low as feels easy.') {
     say(a, b); $('left').textContent = clock(picked('mins') * 60); preview();
   }
-  function setButtons(on) {
+  /** What to do with each sound, in the order of the buttons. */
+  const HOW = [
+    'One note, not too loud. Feel for the buzz at your lips.',
+    'Like a slow siren: from low to high and back down, without stopping.',
+    'Three swells, each higher and a little louder. The push comes from your belly, not your throat.',
+    'Any song you like, hummed through the straw.',
+  ];
+  const samples = [...document.querySelectorAll('[data-sound]')];
+  function setButtons(on, only = null) {
+    samples.forEach((b, i) => b.setAttribute('aria-pressed', String(on && i === only)));
     $('play').textContent = on ? 'Stop' : 'Start the guide tone';
     $('play').classList.toggle('stop', on); $('bar-stop').hidden = $('dialog-stop').hidden = !on;
     for (const f of document.querySelectorAll('.sets fieldset')) f.disabled = on;
@@ -105,27 +114,29 @@
 
   function stop(done = false) {
     if (!playing) return;
-    const { ctx, gain, lock } = playing; playing = null;
+    const { ctx, gain, lock, only } = playing; playing = null;
     gain.gain.cancelScheduledValues(ctx.currentTime); gain.gain.setTargetAtTime(0, ctx.currentTime, 0.015);
     setTimeout(() => ctx.close(), 120);
     lock?.then((l) => l?.release()).catch(() => {});
-    setButtons(false); draw();
-    if (done) reset('Done. Now say a sentence', 'Try "My mama made muffins." Can you feel the buzz at your lips?');
+    setButtons(false); draw(); list = StrawGuide.plan(picked('mins'));
+    if (only !== null) { if (done) reset('Now you', HOW[only]); else reset(); }
+    else if (done) reset('Done. Now say a sentence', 'Try "My mama made muffins." Can you feel the buzz at your lips?');
     else reset();
   }
 
-  function start() {
+  /** only: the number of one sound to hear, or null for the whole exercise. */
+  function start(only = null) {
     document.dispatchEvent(new Event('guide-start')); // the mic coach stops listening
     // Without this an iPhone's silent switch mutes the tone.
     if (navigator.audioSession) navigator.audioSession.type = 'playback';
     const ctx = new (window.AudioContext || window.webkitAudioContext)();
     const gain = ctx.createGain(), meter = ctx.createAnalyser();
     gain.gain.value = loud(); gain.connect(meter).connect(ctx.destination);
-    list = StrawGuide.plan(picked('mins'));
+    list = only === null ? StrawGuide.plan(picked('mins')) : StrawGuide.sample(only);
     const t0 = ctx.currentTime + 0.1;
     StrawGuide.schedule(ctx, gain, list, picked('pitch'), t0);
-    playing = { ctx, gain, meter, t0, lock: navigator.wakeLock?.request('screen').catch(() => null) };
-    ctx.resume().catch(() => {}); setButtons(true); draw();
+    playing = { ctx, gain, meter, t0, only, lock: navigator.wakeLock?.request('screen').catch(() => null) };
+    ctx.resume().catch(() => {}); setButtons(true, only); draw();
     // On a phone the button can be in view while the instructions are not.
     if ($('cue').getBoundingClientRect().top < 60) $('player').scrollIntoView({ block: 'start' });
     const mine = playing, asked = performance.now();
@@ -137,7 +148,8 @@
         if (t >= total()) { stop(true); return; }
         const e = list.find((q) => t < q.to), i = list.indexOf(e);
         const after = list[i + 1];
-        if (e.kind === 'breath') say('Breathe in through your nose', `Next: ${e.phase.toLowerCase().replace('happy birthday', 'Happy Birthday')}`);
+        if (only !== null) say(e.phase, HOW[only]);
+        else if (e.kind === 'breath') say('Breathe in through your nose', `Next: ${e.phase.toLowerCase().replace('happy birthday', 'Happy Birthday')}`);
         else say(e.phase, after && after.phase !== e.phase ? 'Then something new' : 'Easy "oo" through the straw');
       }
       paint(t); $('left').textContent = $('bar-left').textContent = clock(total() - t);
@@ -147,6 +159,7 @@
   }
 
   $('play').onclick = () => (playing ? stop() : start());
+  samples.forEach((b, i) => { b.onclick = () => { const same = playing?.only === i; stop(); if (!same) start(i); }; });
   $('bar-stop').onclick = $('dialog-stop').onclick = () => stop();
   $('vol').oninput = () => playing?.gain.gain.setTargetAtTime(loud(), playing.ctx.currentTime, 0.03);
   for (const r of document.querySelectorAll('[name=mins]')) r.onchange = () => { list = StrawGuide.plan(picked('mins')); reset(); };

@@ -8,6 +8,7 @@
   const newContext = () => new (window.AudioContext || window.webkitAudioContext)();
   let busy = null; // { stop } of whatever is running
   let sound = null; // the last try, as an <audio> with a blob address
+  let mineLine = null; // its picture: { line, marks, from }, from = the second of the try where the sound starts
   const tries = [];
 
   /** Tells the guide player, the top bar and the lamp what is going on. */
@@ -18,10 +19,10 @@
 
   /* ---- The picture: height is pitch, as in the guide player. ---- */
   const canvas = $('line'), g = canvas.getContext('2d');
-  let last = { line: [], marks: [], head: false };
-  /** line: stretches of { t, st }. head: draw the moving dot. */
-  function paint({ line, marks = [], head = false }) {
-    last = { line, marks, head };
+  let last = { line: [], marks: [], head: false, at: null };
+  /** line: stretches of { t, st }. head: draw the moving dot at the end. at: draw it at this second instead. */
+  function paint({ line, marks = [], head = false, at = null }) {
+    last = { line, marks, head, at };
     const d = Math.min(2, devicePixelRatio || 1), w = Math.round(canvas.clientWidth * d), h = Math.round(canvas.clientHeight * d);
     if (!w) return;
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
@@ -41,7 +42,8 @@
       g.beginPath(); g.moveTo(x(m.t), h * 0.16); g.lineTo(x(m.t), ground); g.stroke(); g.setLineDash([]);
       if (!i) { const half = g.measureText('It broke here').width / 2 + 8 * d; g.fillStyle = '#8f221c'; g.fillText('It broke here', Math.min(w - half, Math.max(half, x(m.t))), h * 0.11); }
     });
-    if (head) { const f = all.at(-1); g.beginPath(); g.arc(x(f.t), y(f.st), 12 * d, 0, 7); g.fillStyle = '#e2574c'; g.fill(); g.lineWidth = 3 * d; g.strokeStyle = '#fbf4ec'; g.stroke(); }
+    if (head || at !== null) { const f = at === null ? all.at(-1) : all.findLast((q) => q.t <= at) || all[0]; // where the hum stopped, it waits
+       g.beginPath(); g.arc(x(f.t), y(f.st), 12 * d, 0, 7); g.fillStyle = '#e2574c'; g.fill(); g.lineWidth = 3 * d; g.strokeStyle = '#fbf4ec'; g.stroke(); }
   }
   addEventListener('resize', () => paint(last));
 
@@ -127,8 +129,9 @@
     const line = attempt.line(), r = attempt.finish(), s = stream.getAudioTracks()[0].getSettings?.() || {};
     paint({ line, marks: r.marks }); say(r.say, '', true);
     $('c-note').hidden = !s.noiseSuppression; $('c-note').textContent = 'This device filters out steady sounds by itself, so gaps in the line may be its doing.';
-    chunks = chunks.slice(Math.round(2.2 * rate / 1024)); // without the quiet part
-    if (chunks.length) { sound = new Audio(URL.createObjectURL(new Blob([L.wav(chunks, rate)], { type: 'audio/wav' }))); $('c-save').href = sound.src; $('c-kept').hidden = false; }
+    const quiet = Math.round(2.2 * rate / 1024), from = quiet * 1024 / rate;
+    chunks = chunks.slice(quiet); // without the quiet part
+    if (chunks.length) { sound = new Audio(URL.createObjectURL(new Blob([L.wav(chunks, rate)], { type: 'audio/wav' }))); $('c-save').href = sound.src; $('c-kept').hidden = false; mineLine = { line, marks: r.marks, from }; }
     const pick = ({ echoCancellation, noiseSuppression, autoGainControl }) => ({ echoCancellation, noiseSuppression, autoGainControl });
     tries.push({ try: tries.length + 1, exercise: 'slide', verdict: r.code, said: r.say, ...r.numbers, rate, mic: pick(s), // five points a second: [seconds, semitones, dB over the room]
       line: line.flat().filter((_, i) => i % 10 === 0).map((f) => [+f.t.toFixed(1), +f.st.toFixed(1), Math.round(f.db - attempt.floor)]) });
@@ -138,9 +141,12 @@
 
   function playMine() {
     session('playback'); show(false, true);
-    const mine = sound, me = busy = { stop() { if (busy !== me) return; busy = null; mine.pause(); $('c-play').textContent = 'Play mine back'; } };
+    const mine = sound, { from, ...pic } = mineLine, me = busy = { stop() { if (busy !== me) return; busy = null; mine.pause(); $('c-play').textContent = 'Play mine back'; paint(pic); } };
     mine.currentTime = 0;
     mine.onended = me.stop; $('c-play').textContent = 'Stop'; mine.play().catch(me.stop);
+    // The dot rides up and down your own line, in time with the sound.
+    const ride = () => { if (busy !== me) return; paint({ ...pic, at: from + mine.currentTime }); requestAnimationFrame(ride); };
+    ride();
   }
 
   /** A second tap on the same button stops; any other button takes over. */
@@ -161,5 +167,5 @@
   for (const b of document.querySelectorAll('[data-open]')) b.addEventListener('click', quit);
   window.addEventListener('load', () => paint({ line: exampleLine(EXAMPLE.len) }));
   /** For the tests. */
-  window.coachState = () => ({ busy: !!busy, tries, line: last.line.length });
+  window.coachState = () => ({ busy: !!busy, tries, line: last.line.length, at: last.at });
 })();
