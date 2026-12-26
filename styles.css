@@ -102,6 +102,17 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 .sets .segmented label:first-of-type,.sets .segmented label:first-of-type span{border-radius:12px 0 0 12px}
 .sets .segmented label:last-of-type,.sets .segmented label:last-of-type span{border-radius:0 12px 12px 0}
 
+.coach h3{font:700 1.375rem/1.2 var(--display)}
+.coach .now.said{font-size:clamp(1.5rem,3vw,2rem);line-height:1.2}
+.lamp{display:flex;align-items:center;gap:10px;font-weight:700}
+.lamp::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--coral);animation:lamp 1.2s ease-in-out infinite alternate}
+@keyframes lamp{to{box-shadow:0 0 0 7px rgb(226 87 76/.4)}}
+#line{width:100%;height:clamp(180px,34svh,300px);display:block;border-radius:14px;background:#b9dae6}
+.ghost{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 20px;border:1px solid var(--ink);border-radius:12px;background:transparent;color:var(--ink)!important;font:700 var(--body)/1.2 Figtree,sans-serif;text-decoration:none}
+.kept{display:flex;flex-wrap:wrap;gap:14px}
+.coach summary{min-height:44px;padding:10px 0;cursor:pointer;font-weight:600;font-size:var(--sm)}
+.coach pre{margin:14px 0 0;max-height:240px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8125rem;line-height:1.45;color:var(--muted)}
+
 .watch{display:grid;gap:2px}
 .watch a{display:grid;grid-template-columns:3.6em 1fr;gap:10px;align-items:baseline;padding:10px 0;min-height:44px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}
 .watch b{color:var(--link);text-decoration:underline;text-underline-offset:.18em}
@@ -145,7 +156,7 @@ dialog ul{display:grid;gap:10px}
 @media (max-width:640px){
   .steps>li{grid-template-columns:44px minmax(0,1fr);column-gap:12px}
   .steps>li>.watch{grid-column:2}
-  .go .cta{width:100%}.go .time{order:0}
+  .go .cta,.go>.ghost,.kept{width:100%}.kept .ghost{flex:1}.go .time{order:0}
   .segmented span{padding:10px 13px}
 }
 @media (max-width:480px){#top-bar{padding-left:14px;gap:6px}.wordmark{font-size:1.125rem}.actions{gap:6px}.actions button{padding:8px 10px;font-size:.875rem}}
@@ -161,5 +172,5 @@ dialog ul{display:grid;gap:10px}
   #rest .stage{background:#26425f}
   #rest .frame{bottom:-6svh}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.scene{height:100svh}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.scene{height:100svh}}
 .still .scene{height:100svh}

@@ -9,7 +9,7 @@
   /* ---- Pictures and the bar: a function of scroll only ---- */
   const scenes = [...document.querySelectorAll('.scene')].map((el) => ({ el, layers: [...el.querySelectorAll('[data-speed]')] }));
   const bar = $('top-bar');
-  let playing = null;
+  let playing = null, micOn = false;
   function draw() {
     const h = innerHeight;
     for (const { el, layers } of scenes) {
@@ -18,7 +18,7 @@
       const p = -r.top / h; // 0 when the scene fills the screen
       for (const l of layers) l.style.transform = `translate3d(0,${(p * l.dataset.speed * h).toFixed(1)}px,0)`;
     }
-    const on = scrollY > h * 0.5 || !!playing;
+    const on = scrollY > h * 0.5 || !!playing || micOn;
     bar.classList.toggle('on', on); bar.inert = !on;
   }
   let queued = false;
@@ -115,6 +115,7 @@
   }
 
   function start() {
+    document.dispatchEvent(new Event('guide-start')); // the mic coach stops listening
     // Without this an iPhone's silent switch mutes the tone.
     if (navigator.audioSession) navigator.audioSession.type = 'playback';
     const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -155,6 +156,8 @@
     if (document.hidden || !playing) return;
     playing.ctx.resume().catch(() => {}); playing.lock = navigator.wakeLock?.request('screen').catch(() => null);
   });
+  // The mic must never hear the guide tone.
+  document.addEventListener('coach-sound', (e) => { micOn = e.detail.mic; if (e.detail.on) stop(); draw(); });
   /** For the tests: what the speaker is being sent right now. */
   window.guideSignal = () => {
     if (!playing) return null;

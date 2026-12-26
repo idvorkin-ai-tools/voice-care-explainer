@@ -8,16 +8,18 @@
 <meta name="theme-color" content="#c1dee9">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314306f'/%3E%3Cpath d='M7 10l9-4 4 5v16' fill='none' stroke='%23fbf4ec' stroke-width='6'/%3E%3Cpath d='M7 10l9-4 4 5v16' fill='none' stroke='%23e2574c' stroke-width='6' stroke-dasharray='4 4'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/baloo2.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=2">
 <script src="guide.js" defer></script>
-<script src="app.js" defer></script>
-<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="app.js?v=2" defer></script>
+<script src="listen.js" defer></script>
+<script src="coach.js" defer></script>
 <script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
 </head>
 <body>
 <header id="top-bar" inert>
   <a class="wordmark" href="#cover">Tired voice</a>
-  <div class="actions"><button type="button" id="bar-stop" class="stop" hidden>Stop <span id="bar-left"></span></button><button type="button" data-open="sources">Sources</button></div>
+  <div class="actions"><button type="button" id="bar-stop" class="stop" hidden>Stop <span id="bar-left"></span></button><button type="button" id="bar-mic" class="stop" hidden>Stop mic</button><button type="button" data-open="sources">Sources</button></div>
 </header>
 <main>
 
@@ -94,6 +96,23 @@
           <label><input type="radio" name="pitch" value="98"><span>Low</span></label><label><input type="radio" name="pitch" value="147" checked><span>Middle</span></label><label><input type="radio" name="pitch" value="196"><span>High</span></label></fieldset>
       </div>
       <p class="small">The guide is a computer tone. Use it for pitch and timing only: it is not an example of a good voice. Skip a hum whenever you need more air.</p>
+    </div>
+
+    <div class="player coach" id="coach">
+      <h3>Try a slide, and hear how it went</h3>
+      <div class="cue"><p class="lamp" id="lamp" hidden>The microphone is on</p><p class="now" id="c-now" aria-live="polite">Hum like a slow siren</p><p id="c-next">Say "oo" through the straw, start low, and keep humming while the note rises. One breath, no stops.</p></div>
+      <canvas id="line" role="img" aria-label="A line that climbs as the hum rises. A gap in it is a place where the hum stopped."></canvas>
+      <div class="go">
+        <button type="button" class="ghost" id="c-example">Play an example</button>
+        <button type="button" class="cta" id="c-go">Start my turn</button>
+        <span class="kept" id="c-kept" hidden><button type="button" class="ghost" id="c-play">Play mine back</button><a class="ghost" id="c-save" download="my-slide.wav">Save it</a></span>
+      </div>
+      <p class="small" id="c-note" hidden></p>
+      <p class="small">Hold the phone beside the straw, a hand's width away, so you don't blow on the microphone. The example and the guide tone stay silent while it listens.</p>
+      <p class="small">It can hear your pitch and where the hum stops. It can't hear whether the push comes from your belly or your throat, where you feel the buzz, or whether your voice is healthy. For that, see <a href="#doctor">When to see a doctor</a>.</p>
+      <p class="small">Your sound stays in this page's memory. It is never uploaded, and it is gone when you close the page.</p>
+      <details id="c-details" hidden><summary>Numbers for each try</summary>
+        <button type="button" class="ghost" id="c-copy">Copy the numbers</button><pre id="c-numbers" tabindex="0"></pre></details>
     </div>
 
     <div class="split">
